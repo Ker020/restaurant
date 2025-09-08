@@ -1,0 +1,5 @@
+- [x] Add edit-related properties to admin.component.ts (showEditForm, editingProduct)
+- [x] Add edit methods to admin.component.ts (editProduct, updateProduct, cancelEdit)
+- [x] Update admin.component.html to add Edit button for each product
+- [x] Update admin.component.html to add conditional edit form
+- [x] Modify the form in admin.component.html to handle both add and edit modes

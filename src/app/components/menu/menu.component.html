@@ -1,0 +1,40 @@
+<div class="container">
+  <div class="button-container">
+    <button class="btn btn-info" (click)="navigateToCart()">Cart</button>
+    <button class="btn btn-dark" (click)="toggleDarkMode()">{{ isDarkMode ? 'Light Mode' : 'Dark Mode' }}</button>
+  </div>
+
+  <h2>Our Menu</h2>
+
+  <div class="mb-3">
+    <label for="categoryFilter" class="form-label">Filter by Category:</label>
+    <select class="form-select" id="categoryFilter" [(ngModel)]="selectedCategory" (change)="filterByCategory()">
+      <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+    </select>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let product of filteredProducts">
+      <div class="card h-100" appHoverAnimation>
+        <img [src]="product.imageUrl.startsWith('data:') ? product.imageUrl : '/Public/' + product.imageUrl" class="card-img-top" alt="{{ product.name }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text">{{ product.category }}</p>
+          <p class="card-text"><strong>{{ product.price | currency }}</strong></p>
+          <p class="card-text text-success" *ngIf="product.quantity > 0">Quantity: {{ product.quantity }}</p>
+          <p class="card-text text-danger" *ngIf="product.quantity === 0">Out of Stock</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="rating">
+              <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
+                <span class="star" [class.filled]="product.rating >= star" (click)="rateProduct(product, star)">&#9733;</span>
+              </ng-container>
+            </div>
+            <button class="btn btn-primary" (click)="addToCart(product)" [disabled]="product.quantity === 0">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

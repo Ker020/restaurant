@@ -1,0 +1,36 @@
+<nav class="navbar">
+  <div class="navbar-content" *ngIf="currentRoute !== '/admin'">
+    <button *ngIf="currentRoute !== '/menu'" class="btn btn-primary" routerLink="/menu">Menu</button>
+    <button *ngIf="currentRoute !== '/cart'" class="btn btn-secondary" routerLink="/cart">Cart</button>
+  </div>
+  <div class="navbar-content" *ngIf="currentRoute === '/admin'">
+    <button class="btn btn-success" (click)="toggleAddForm()">New Item</button>
+  </div>
+
+  <div *ngIf="showAddForm" class="add-form-container">
+    <form (ngSubmit)="addNewProduct()" #addProductForm="ngForm" class="add-form">
+      <div class="form-group">
+        <label for="productName">Name</label>
+        <input type="text" id="productName" name="name" [(ngModel)]="newProduct.name" required #name="ngModel" />
+        <div *ngIf="name.invalid && name.touched" class="error">Name is required.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="productPrice">Price</label>
+        <input type="number" id="productPrice" name="price" [(ngModel)]="newProduct.price" required #price="ngModel" />
+        <div *ngIf="price.invalid && price.touched" class="error">Price is required.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="productImage">Browse Image</label>
+        <input type="file" id="productImage" (change)="onFileSelected($event)" accept="image/*" required />
+        <div *ngIf="imagePreview" class="image-preview">
+          <img [src]="imagePreview" alt="Image Preview" />
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="addProductForm.invalid" class="btn btn-success">Add Item</button>
+      <button type="button" class="btn btn-secondary" (click)="toggleAddForm()">Cancel</button>
+    </form>
+  </div>
+</nav>

@@ -1,0 +1,17 @@
+<header class="header">
+  <div class="header-left">
+     <button class="icon-button" (click)="goToCart()" title="Cart">
+       <img src="node_modules/@fortawesome/fontawesome-free/svgs/solid/shopping-cart.svg" alt="Cart" class="cart-icon" />
+     </button>
+  </div>
+  <div class="header-center">
+    <button class="btn btn-link" (click)="goToMenu()">Menu</button>
+  </div>
+  <div class="header-right">
+    <span class="mode-text">{{ isDarkMode ? 'light' : 'dark' }}</span>
+    <label class="switch">
+      <input type="checkbox" (change)="toggleDarkMode($event)" />
+      <span class="slider round"></span>
+    </label>
+  </div>
+</header>

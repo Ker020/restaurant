@@ -1,0 +1,21 @@
+<div class="tracking-container" *ngIf="orderId; else noOrder">
+  <h2>Tracking Order: {{ orderId }}</h2>
+  <p>Status: <strong>{{ status }}</strong></p>
+
+  <div class="progress-bar">
+    <div
+      class="progress-step"
+      *ngFor="let s of statuses; let i = index"
+      [class.active]="i <= statusIndex"
+    >
+      {{ s }}
+    </div>
+  </div>
+
+  <button class="btn-primary" (click)="goToMenu()">Back to Menu</button>
+</div>
+
+<ng-template #noOrder>
+  <p>No order found. Please place an order first.</p>
+  <button class="btn-primary" (click)="goToMenu()">Back to Menu</button>
+</ng-template>

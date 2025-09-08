@@ -1,0 +1,43 @@
+<div class="confirmation-container">
+  @if (order) {
+    <div class="confirmation-card">
+      <div class="success-icon">✓</div>
+      <h2>Order Confirmed!</h2>
+      <p>Thank you for your order. Your food will be prepared shortly.</p>
+
+      <div class="order-details">
+        <h3>Order Details</h3>
+        <p><strong>Order ID:</strong> {{ order.orderId }}</p>
+        <p><strong>Status:</strong> {{ order.status }}</p>
+
+        <div class="customer-info">
+          <h4>Customer Information</h4>
+          <p><strong>Name:</strong> {{ order.customer.name }}</p>
+          <p><strong>Email:</strong> {{ order.customer.email }}</p>
+          <p><strong>Phone:</strong> {{ order.customer.phone }}</p>
+          <p><strong>Address:</strong> {{ order.customer.address }}, {{ order.customer.city }} {{ order.customer.zipCode }}</p>
+        </div>
+
+        <div class="order-items">
+          <h4>Items Ordered</h4>
+          @for (item of order.items; track item.product.id) {
+            <div class="order-item">
+              <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+              <span>${{ item.product.price * item.quantity }}</span>
+            </div>
+          }
+          <div class="order-total">
+            <strong>Total: ${{ order.total }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" (click)="trackOrder()">Track Order</button>
+        <button class="btn-secondary" (click)="goToMenu()">Order More</button>
+      </div>
+    </div>
+  } @else {
+    <p>Loading order details...</p>
+  }
+</div>
